@@ -18,7 +18,7 @@ class InnovationCLI
 
   def run
     @output.puts 'TRIZ Karar Oyunu — Yazılım Mühendisliği için Yenilik Algoritması'
-    @output.puts 'Karar için senaryo metni OpenRouter’a gönderilir.'
+    @output.puts "Karar modeli: #{@client.provider.model_label} (#{@client.provider.name}). Senaryo metni bu sağlayıcıya gönderilir."
     loop do
       intent = read_intent
       break unless intent
@@ -26,7 +26,7 @@ class InnovationCLI
       entries = play(intent)
       break unless entries
 
-      ReportCard.new(@output).print(entries)
+      ReportCard.new(@output, model_label: @client.provider.model_label).print(entries)
       if entries.size == 3 && !entries.last.warning
         @output.puts "Seçtiğiniz TRIZ adayı — #{entries.last.options.fetch(entries.last.selection)}"
       end
@@ -88,7 +88,7 @@ class InnovationCLI
     if !warning && [selection, decision.choice].any? { |choice| Triz::ABSTENTIONS.key?(choice) }
       reasons = []
       reasons << "Siz: #{options.fetch(selection).split(':', 2).first}" if Triz::ABSTENTIONS.key?(selection)
-      reasons << "Jev: #{options.fetch(decision.choice).split(':', 2).first}" if Triz::ABSTENTIONS.key?(decision.choice)
+      reasons << "#{@client.provider.model_label}: #{options.fetch(decision.choice).split(':', 2).first}" if Triz::ABSTENTIONS.key?(decision.choice)
       warning = "#{reasons.join(' / ')}. Bu turda çözüm önerisi verilmedi."
     end
     ReportCard::Entry.new(stage: stage, options: options, selection: selection, decision: decision, warning: warning)

@@ -98,6 +98,31 @@ class InnovationTest < Minitest::Test
     end
   end
 
+  def test_gemini_uses_native_decisions_payload_and_labels_its_report
+    state = { 'intent' => InnovationCLI::SCENARIOS.fetch('1') }
+    transport = lambda do |body|
+      request = JSON.parse(body)
+      assert_equal 'gemini-decision-1', request.fetch('model')
+      assert_equal state, JSON.parse(request.fetch('input'))
+      refute request.key?('state')
+      assert_equal 'choice', request.dig('questions', 'decision', 'type')
+      response_for(request, 'none')
+    end
+    client = DecisionClient.new(api_key: 'test-only', provider: DecisionClient::GEMINI, transport: transport)
+    output = StringIO.new
+    InnovationCLI.new(client: client, input: StringIO.new("1\n1\nh\n"), output: output).run
+    assert_includes output.string, 'En güçlü iki aday (Gemini Decision 1)'
+    assert_includes output.string, 'Uyarı — Gemini Decision 1:'
+    refute_includes output.string, 'Seçtiğiniz TRIZ adayı'
+  end
+
+  def test_provider_selection_prefers_gemini_and_accepts_an_openrouter_key
+    env = { 'GEMINI_API_KEY' => 'gemini-test', 'OPENROUTER_API_KEY' => 'openrouter-test' }
+    assert_equal DecisionClient::GEMINI, DecisionClient.from_env(env).provider
+    assert_equal DecisionClient::OPENROUTER, DecisionClient.from_env(env.merge('GEMINI_API_KEY' => '')).provider
+    assert_raises(ArgumentError) { DecisionClient.from_env({}) }
+  end
+
   def test_invalid_response_and_timeout_leave_round_unscored
     invalid = play("1\n1\nh\n") { http(answer('unknown', { 'unknown' => 1 })) }
     assert_includes invalid, 'geçerli bir karar dağılımı içermiyor'

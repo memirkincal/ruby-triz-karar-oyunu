@@ -7,7 +7,7 @@ require 'decision_client'
 
 if $PROGRAM_NAME == __FILE__
   begin
-    client = DecisionClient.new(api_key: ENV.fetch('OPENROUTER_API_KEY', ''))
+    client = DecisionClient.from_env
     exit InnovationCLI.new(client: client).run
   rescue ArgumentError => error
     warn error.message

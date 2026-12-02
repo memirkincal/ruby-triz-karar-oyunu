@@ -7,13 +7,14 @@ class ReportCard
     ((probabilities.values.max - probabilities.fetch(selection)) * 10).round
   end
 
-  def initialize(output)
+  def initialize(output, model_label:)
     @output = output
+    @model_label = model_label
   end
 
   def print(entries)
     @output.puts "\n#{heading('KARNE')}"
-    @output.puts 'Aşama | Sen | Jev’in en güçlü iki adayı | Ceza | API'
+    @output.puts "Aşama | Sen | En güçlü iki aday (#{@model_label}) | Ceza | API"
     total = 0
     scored = 0
     entries.each do |entry|

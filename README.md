@@ -1,24 +1,29 @@
 # TRIZ Karar Oyunu
 
-Ruby terminalinde bir yazılım mühendisliği problemi seçin, iyileştirmenin hangi özelliği bozabileceğini düşünün ve TRIZ matrisinden bir çözüm adayı belirleyin. TypeSafe Jev her aşamada aynı adayları kendi olasılıklarıyla değerlendirir. Tur sonunda karne seçimlerinizi karşılaştırır.
+Ruby terminalinde bir yazılım mühendisliği problemi seçin, iyileştirmenin hangi özelliği bozabileceğini düşünün ve TRIZ matrisinden bir çözüm adayı belirleyin. Gemini Decision 1 veya TypeSafe Jev her aşamada aynı adayları kendi olasılıklarıyla değerlendirir. Tur sonunda karne seçimlerinizi karşılaştırır.
 
 ## Kurulum ve çalıştırma
 
 Ruby 3.4 ve Minitest gerekir. `ruby -v` ile sürümü kontrol edin. `require 'minitest/autorun'` yüklenemiyorsa `gem install minitest` ile kurun.
 
-Bir [OpenRouter API anahtarı](https://openrouter.ai/settings/keys) oluşturup `OPENROUTER_API_KEY` ortam değişkeni olarak tanımlayın. Windows kullanıcı ortam değişkeni kullanıyorsanız değişiklikten sonra yeni bir terminal açın. Anahtarı betiklere, dosyalara veya komut geçmişine yazmayın. Jev 1.14’ün giriş tokenları ücretlidir. [OpenRouter model ve fiyat sayfası](https://openrouter.ai/typesafe/jev-1.14/)
+Bir sağlayıcının anahtarını ortam değişkeni olarak tanımlayın. İki anahtar da tanımlıysa CLI Google’ı kullanır.
+
+- `GEMINI_API_KEY` ile doğrudan Gemini Decision 1 kullanılır. Google bu model için ücretsiz katman sunuyor. [Google AI Studio anahtarları](https://aistudio.google.com/apikey) · [Google duyurusu](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/)
+- `OPENROUTER_API_KEY` ile TypeSafe Jev 1.14 kullanılır. Giriş tokenları ücretlidir. [OpenRouter anahtarları](https://openrouter.ai/settings/keys) · [Model fiyatı](https://openrouter.ai/typesafe/jev-1.14/)
+
+Windows kullanıcı ortam değişkeni kullanıyorsanız değişiklikten sonra yeni bir terminal açın. Anahtarı betiklere, dosyalara veya komut geçmişine yazmayın.
 
 ```sh
 ruby yenilik.rb
 ruby -Itest test/innovation_test.rb
 ```
 
-1. Yavaş API için `1`, AI destekli kod inceleme kuyruğu için `2` girin ya da kendi probleminizi yazın. Bu metin karar için OpenRouter’a gönderilir.
+1. Yavaş API için `1`, AI destekli kod inceleme kuyruğu için `2` girin ya da kendi probleminizi yazın. Bu metin karar için seçili API sağlayıcısına gönderilir.
 2. İyileştirilecek özelliği ve ardından olumsuz etkilenebilecek özelliği seçin.
 3. İki özelliğin oluşturduğu çelişki için sunulan TRIZ adaylarından birini seçin.
 4. Karneyi okuyun ve `e` ile yeni tur açın. Bir menüden `q` ile çıkabilirsiniz. Rengi kapatmak için `NO_COLOR` tanımlayın.
 
-Jev her seçim ekranı açıkken `choice` türünde bir Decisions API isteğiyle değerlendirme yapar. Sonraki menünün bağlamını kullanıcının önceki seçimi belirler. `Diğer` veya `Hiçbiri / belirsiz` kararı kullanıcıdan ya da Jev’den geldiğinde tur çözüm önermeden kapanır. API hatası veya geçersiz yanıt da turu durdurur. [Jev API ve yanıt biçimi](https://openrouter.ai/blog/insights/what-is-jev/)
+Model, her seçim ekranı açıkken `choice` türünde bir Decisions API isteğiyle değerlendirme yapar. Sonraki menünün bağlamını kullanıcının önceki seçimi belirler. `Diğer` veya `Hiçbiri / belirsiz` kararı kullanıcıdan ya da modelden geldiğinde tur çözüm önermeden kapanır. API hatası veya geçersiz yanıt da turu durdurur. [Google Decisions API](https://aistudio.google.com/api-reference/decisions) · [Jev API ve yanıt biçimi](https://openrouter.ai/blog/insights/what-is-jev/)
 
 ## Fortune 500 vakası · Workday Sana
 
@@ -28,9 +33,9 @@ Workday’in yapay zekâ yöneticisi Joel Hellermark, Jev’in mevcut tasarım b
 
 ## Karne ve gecikme
 
-Karne her aşama için iki güçlü adayı, olasılıklarını ve yerel uçtan uca API süresini milisaniye cinsinden gösterir. Ceza, `round(10 × (en yüksek olasılık − seçimin olasılığı))` formülüyle hesaplanır. Puanlar Jev ile uyumu gösterir. Üç aşamada da sıfır ceza `Tam Uyum` rozeti kazandırır.
+Karne her aşama için iki güçlü adayı, olasılıklarını ve yerel uçtan uca API süresini milisaniye cinsinden gösterir. Ceza, `round(10 × (en yüksek olasılık − seçimin olasılığı))` formülüyle hesaplanır. Puanlar karar modeliyle uyumu gösterir. Üç aşamada da sıfır ceza `Tam Uyum` rozeti kazandırır.
 
-OpenRouter’ın 60 destek talebini sınıflandırdığı ayrı karşılaştırmada medyan süreler Jev 1.13 için 194 ms, GPT Luna için 1.106 ms ve Claude Opus için 1.957 ms. Karne bunları yayımlanmış referans olarak verir. Yerel ölçüm Jev 1.14 çağrısının ağ ve bağlantı süresini de içerir. [OpenRouter ölçümü](https://openrouter.ai/blog/tutorials/jev-vs-llm-when-to-use-each/)
+OpenRouter’ın 60 destek talebini sınıflandırdığı ayrı karşılaştırmada medyan süreler Jev 1.13 için 194 ms, GPT Luna için 1.106 ms ve Claude Opus için 1.957 ms. Karne bunları yayımlanmış referans olarak verir. Yerel ölçüm seçili modele yapılan çağrının ağ ve bağlantı süresini de içerir. [OpenRouter ölçümü](https://openrouter.ai/blog/tutorials/jev-vs-llm-when-to-use-each/)
 
 ### Örnek terminal çıktısı
 
@@ -38,7 +43,7 @@ Bu örnek karne, testlerdeki sahte karar dağılımlarını ve temsili süreleri
 
 ```text
 KARNE
-Aşama | Sen | Jev’in en güçlü iki adayı | Ceza | API
+Aşama | Sen | En güçlü iki aday (Jev) | Ceza | API
 2. Problem | Yanıt gecikmesi | Yanıt gecikmesi %100.0 / Bakım yükü %0.0 | 0 | 0 ms
 3. Çelişki | Kaynak tüketimi | Kaynak tüketimi %100.0 / Bakım yükü %0.0 | 0 | 0 ms
 3. TRIZ çözümü | Akış halinde işleme (1, bölümleme) | Boyut sınırlı önbellek (3, yerel kalite) %100.0 / Akış halinde işleme (1, bölümleme) %0.0 | 10 | 0 ms
