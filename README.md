@@ -39,16 +39,17 @@ OpenRouter’ın 60 destek talebini sınıflandırdığı ayrı karşılaştırm
 
 ### Örnek terminal çıktısı
 
-Bu örnek karne, testlerdeki sahte karar dağılımlarını ve temsili süreleri gösterir.
+Bu karne 2 Aralık 2026’da Google Gemini Decisions API üzerinden tamamlanan **Yavaş API** turundan alındı. Süreler bu çalıştırmada ölçülen uçtan uca değerlerdir.
 
 ```text
 KARNE
-Aşama | Sen | En güçlü iki aday (Jev) | Ceza | API
-2. Problem | Yanıt gecikmesi | Yanıt gecikmesi %100.0 / Bakım yükü %0.0 | 0 | 0 ms
-3. Çelişki | Kaynak tüketimi | Kaynak tüketimi %100.0 / Bakım yükü %0.0 | 0 | 0 ms
-3. TRIZ çözümü | Akış halinde işleme (1, bölümleme) | Boyut sınırlı önbellek (3, yerel kalite) %100.0 / Akış halinde işleme (1, bölümleme) %0.0 | 10 | 0 ms
-Toplam ceza 10 / 30 (3 puanlanan aşama)
+Aşama | Sen | En güçlü iki aday (Gemini Decision 1) | Ceza | API
+2. Problem | Yanıt gecikmesi | Yanıt gecikmesi %89.8 / Kaynak tüketimi %6.7 | 0 | 3661 ms
+3. Çelişki | Kaynak tüketimi | Kaynak tüketimi %82.4 / Doğruluk ve güvenilirlik %6.2 | 0 | 487 ms
+3. TRIZ çözümü | Boyut sınırlı önbellek (3, yerel kalite) | Boyut sınırlı önbellek (3, yerel kalite) %96.7 / Diğer %1.4 | 0 | 407 ms
+Toplam ceza 0 / 30 (3 puanlanan aşama)
+Rozet: Tam Uyum
 OpenRouter karşılaştırması (60 destek talebi, yayımlanmış medyan): Jev 1.13 194 ms | GPT Luna 1.106 ms | Claude Opus 1.957 ms
-Seçtiğiniz TRIZ adayı — Akış halinde işleme (1, bölümleme): veriyi belleğe yığmadan parçalar hâlinde işle
+Seçtiğiniz TRIZ adayı — Boyut sınırlı önbellek (3, yerel kalite): en sıcak veriyi küçük bir bellek katmanında tut
 Yeni tur? (e/H) >
 ```
