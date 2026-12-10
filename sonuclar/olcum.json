@@ -1,0 +1,781 @@
+{
+  "tarih": "2026-12-10 15:35",
+  "ruby": "3.4.7",
+  "model": "Gemini Decision 1 (Google Gemini API)",
+  "kosular": [
+    {
+      "senaryo": "k1",
+      "ad": "Yeni komut bayrağı",
+      "degisiklik": "1.1.0: listele için --bicim seçeneği --format oldu.",
+      "once_a": {
+        "kapsam": {
+          "yuzde": 100.0,
+          "pay": 6,
+          "payda": 6
+        },
+        "bayat": {
+          "yuzde": 33.3,
+          "pay": 2,
+          "payda": 6
+        }
+      },
+      "once_b": {
+        "kapsam": {
+          "yuzde": 33.3,
+          "pay": 2,
+          "payda": 6
+        },
+        "bayat": {
+          "yuzde": 0.0,
+          "pay": 0,
+          "payda": 2
+        }
+      },
+      "sonra": {
+        "kapsam": {
+          "yuzde": 100.0,
+          "pay": 6,
+          "payda": 6
+        },
+        "bayat": {
+          "yuzde": 0.0,
+          "pay": 0,
+          "payda": 6
+        }
+      },
+      "jev": [
+        {
+          "bolum": "surum",
+          "secim": "bayat",
+          "olasiliklar": {
+            "bayat": 0.9505296310241261,
+            "sil": 0.010263777261173767,
+            "guncel": 0.0042004038671811005,
+            "hicbiri": 0.03500618784751895
+          },
+          "ms": 3707,
+          "hata": null
+        },
+        {
+          "bolum": "yardim",
+          "secim": "guncel",
+          "olasiliklar": {
+            "guncel": 0.9985107502693545,
+            "sil": 0.00021506727880925733,
+            "bayat": 0.0002972525726865089,
+            "hicbiri": 0.0009769298791498361
+          },
+          "ms": 3660,
+          "hata": null
+        },
+        {
+          "bolum": "ekle",
+          "secim": "guncel",
+          "olasiliklar": {
+            "hicbiri": 0.0005400166008120612,
+            "guncel": 0.9991264603381574,
+            "sil": 0.00009879177685490055,
+            "bayat": 0.00023473128417555975
+          },
+          "ms": 3706,
+          "hata": null
+        },
+        {
+          "bolum": "listele",
+          "secim": "guncel",
+          "olasiliklar": {
+            "sil": 0.00029792221076426146,
+            "hicbiri": 0.0015155985429800571,
+            "bayat": 0.0005843230918026345,
+            "guncel": 0.9976021561544529
+          },
+          "ms": 3426,
+          "hata": null
+        },
+        {
+          "bolum": "json",
+          "secim": "bayat",
+          "olasiliklar": {
+            "hicbiri": 0.014210395560866165,
+            "sil": 0.0026413995448177044,
+            "guncel": 0.001100456681469824,
+            "bayat": 0.9820477482128465
+          },
+          "ms": 3675,
+          "hata": null
+        },
+        {
+          "bolum": "disa_aktar",
+          "secim": "guncel",
+          "olasiliklar": {
+            "hicbiri": 0.0009532175967016382,
+            "guncel": 0.9985400866079196,
+            "bayat": 0.0003783373276583029,
+            "sil": 0.00012835846772047568
+          },
+          "ms": 3690,
+          "hata": null
+        },
+        {
+          "bolum": "Büyük listeler",
+          "secim": "hicbiri",
+          "olasiliklar": {
+            "bayat": 0.007353495462843261,
+            "hicbiri": 0.9600806484134524,
+            "guncel": 0.026438258756609503,
+            "sil": 0.006127597367094702
+          },
+          "ms": 3721,
+          "hata": null
+        }
+      ],
+      "jev_ort_ms": 3655.0,
+      "jev_hata": 0,
+      "isabet": {
+        "yuzde": 100.0,
+        "pay": 7,
+        "payda": 7
+      },
+      "duzeltmeler": [
+        {
+          "bolum": "surum",
+          "islem": "düzelt",
+          "basarili": true,
+          "adimlar": [
+            "beklenen çıktı, komutun gerçek çıktısıyla güncellendi"
+          ]
+        },
+        {
+          "bolum": "json",
+          "islem": "düzelt",
+          "basarili": true,
+          "adimlar": [
+            "komut: `ruby gorev.rb listele --bicim json` → `ruby gorev.rb listele --format json` (sürüm notundaki yeniden adlandırma)"
+          ]
+        }
+      ],
+      "cli_toplam_ms": 7689
+    },
+    {
+      "senaryo": "k2",
+      "ad": "Değişen örnek çıktı",
+      "degisiklik": "1.1.0: ekle komutunun onay mesajı değişti.",
+      "once_a": {
+        "kapsam": {
+          "yuzde": 100.0,
+          "pay": 6,
+          "payda": 6
+        },
+        "bayat": {
+          "yuzde": 33.3,
+          "pay": 2,
+          "payda": 6
+        }
+      },
+      "once_b": {
+        "kapsam": {
+          "yuzde": 33.3,
+          "pay": 2,
+          "payda": 6
+        },
+        "bayat": {
+          "yuzde": 50.0,
+          "pay": 1,
+          "payda": 2
+        }
+      },
+      "sonra": {
+        "kapsam": {
+          "yuzde": 100.0,
+          "pay": 6,
+          "payda": 6
+        },
+        "bayat": {
+          "yuzde": 0.0,
+          "pay": 0,
+          "payda": 6
+        }
+      },
+      "jev": [
+        {
+          "bolum": "surum",
+          "secim": "bayat",
+          "olasiliklar": {
+            "sil": 0.010263777261173767,
+            "guncel": 0.0042004038671811005,
+            "bayat": 0.9505296310241261,
+            "hicbiri": 0.03500618784751895
+          },
+          "ms": 817,
+          "hata": null
+        },
+        {
+          "bolum": "yardim",
+          "secim": "guncel",
+          "olasiliklar": {
+            "guncel": 0.9985107502693545,
+            "hicbiri": 0.0009769298791498361,
+            "sil": 0.00021506727880925733,
+            "bayat": 0.0002972525726865089
+          },
+          "ms": 663,
+          "hata": null
+        },
+        {
+          "bolum": "ekle",
+          "secim": "bayat",
+          "olasiliklar": {
+            "bayat": 0.9842482342246153,
+            "hicbiri": 0.00856294183406544,
+            "guncel": 0.0017709938115564954,
+            "sil": 0.005417830129762765
+          },
+          "ms": 678,
+          "hata": null
+        },
+        {
+          "bolum": "listele",
+          "secim": "guncel",
+          "olasiliklar": {
+            "sil": 0.00029792221076426146,
+            "guncel": 0.9976021561544529,
+            "hicbiri": 0.0015155985429800571,
+            "bayat": 0.0005843230918026345
+          },
+          "ms": 368,
+          "hata": null
+        },
+        {
+          "bolum": "json",
+          "secim": "guncel",
+          "olasiliklar": {
+            "hicbiri": 0.0006987992198547332,
+            "bayat": 0.0006984500994151748,
+            "guncel": 0.9984565622357375,
+            "sil": 0.00014618844499270867
+          },
+          "ms": 678,
+          "hata": null
+        },
+        {
+          "bolum": "disa_aktar",
+          "secim": "guncel",
+          "olasiliklar": {
+            "bayat": 0.0003783373276583029,
+            "guncel": 0.9985400866079196,
+            "hicbiri": 0.0009532175967016382,
+            "sil": 0.00012835846772047568
+          },
+          "ms": 661,
+          "hata": null
+        },
+        {
+          "bolum": "Büyük listeler",
+          "secim": "hicbiri",
+          "olasiliklar": {
+            "guncel": 0.026438258756609503,
+            "sil": 0.006127597367094702,
+            "bayat": 0.007353495462843261,
+            "hicbiri": 0.9600806484134524
+          },
+          "ms": 645,
+          "hata": null
+        }
+      ],
+      "jev_ort_ms": 644.3,
+      "jev_hata": 0,
+      "isabet": {
+        "yuzde": 100.0,
+        "pay": 7,
+        "payda": 7
+      },
+      "duzeltmeler": [
+        {
+          "bolum": "surum",
+          "islem": "düzelt",
+          "basarili": true,
+          "adimlar": [
+            "beklenen çıktı, komutun gerçek çıktısıyla güncellendi"
+          ]
+        },
+        {
+          "bolum": "ekle",
+          "islem": "düzelt",
+          "basarili": true,
+          "adimlar": [
+            "beklenen çıktı, komutun gerçek çıktısıyla güncellendi"
+          ]
+        }
+      ],
+      "cli_toplam_ms": 5630
+    },
+    {
+      "senaryo": "k3",
+      "ad": "Yeniden adlandırılan alt komut",
+      "degisiklik": "1.1.0: yardim alt komutu help oldu.",
+      "once_a": {
+        "kapsam": {
+          "yuzde": 100.0,
+          "pay": 6,
+          "payda": 6
+        },
+        "bayat": {
+          "yuzde": 33.3,
+          "pay": 2,
+          "payda": 6
+        }
+      },
+      "once_b": {
+        "kapsam": {
+          "yuzde": 33.3,
+          "pay": 2,
+          "payda": 6
+        },
+        "bayat": {
+          "yuzde": 50.0,
+          "pay": 1,
+          "payda": 2
+        }
+      },
+      "sonra": {
+        "kapsam": {
+          "yuzde": 100.0,
+          "pay": 6,
+          "payda": 6
+        },
+        "bayat": {
+          "yuzde": 0.0,
+          "pay": 0,
+          "payda": 6
+        }
+      },
+      "jev": [
+        {
+          "bolum": "surum",
+          "secim": "bayat",
+          "olasiliklar": {
+            "bayat": 0.9505296310241261,
+            "guncel": 0.0042004038671811005,
+            "sil": 0.010263777261173767,
+            "hicbiri": 0.03500618784751895
+          },
+          "ms": 3733,
+          "hata": null
+        },
+        {
+          "bolum": "yardim",
+          "secim": "bayat",
+          "olasiliklar": {
+            "bayat": 0.9702055580439881,
+            "hicbiri": 0.014348354510192089,
+            "sil": 0.01466829016575826,
+            "guncel": 0.0007777972800613982
+          },
+          "ms": 3468,
+          "hata": null
+        },
+        {
+          "bolum": "ekle",
+          "secim": "guncel",
+          "olasiliklar": {
+            "guncel": 0.9991264603381574,
+            "sil": 0.00009879177685490055,
+            "bayat": 0.00023473128417555975,
+            "hicbiri": 0.0005400166008120612
+          },
+          "ms": 3622,
+          "hata": null
+        },
+        {
+          "bolum": "listele",
+          "secim": "guncel",
+          "olasiliklar": {
+            "guncel": 0.9976021561544529,
+            "hicbiri": 0.0015155985429800571,
+            "bayat": 0.0005843230918026345,
+            "sil": 0.00029792221076426146
+          },
+          "ms": 3731,
+          "hata": null
+        },
+        {
+          "bolum": "json",
+          "secim": "guncel",
+          "olasiliklar": {
+            "sil": 0.00014618844499270867,
+            "guncel": 0.9984565622357375,
+            "hicbiri": 0.0006987992198547332,
+            "bayat": 0.0006984500994151748
+          },
+          "ms": 3700,
+          "hata": null
+        },
+        {
+          "bolum": "disa_aktar",
+          "secim": "guncel",
+          "olasiliklar": {
+            "guncel": 0.9985400866079196,
+            "sil": 0.00012835846772047568,
+            "hicbiri": 0.0009532175967016382,
+            "bayat": 0.0003783373276583029
+          },
+          "ms": 3714,
+          "hata": null
+        },
+        {
+          "bolum": "Büyük listeler",
+          "secim": "hicbiri",
+          "olasiliklar": {
+            "bayat": 0.007353495462843261,
+            "guncel": 0.026438258756609503,
+            "sil": 0.006127597367094702,
+            "hicbiri": 0.9600806484134524
+          },
+          "ms": 3731,
+          "hata": null
+        }
+      ],
+      "jev_ort_ms": 3671.3,
+      "jev_hata": 0,
+      "isabet": {
+        "yuzde": 100.0,
+        "pay": 7,
+        "payda": 7
+      },
+      "duzeltmeler": [
+        {
+          "bolum": "surum",
+          "islem": "düzelt",
+          "basarili": true,
+          "adimlar": [
+            "beklenen çıktı, komutun gerçek çıktısıyla güncellendi"
+          ]
+        },
+        {
+          "bolum": "yardim",
+          "islem": "düzelt",
+          "basarili": true,
+          "adimlar": [
+            "komut: `ruby gorev.rb yardim` → `ruby gorev.rb help` (sürüm notundaki yeniden adlandırma)",
+            "beklenen çıktı, komutun gerçek çıktısıyla güncellendi"
+          ]
+        }
+      ],
+      "cli_toplam_ms": 8657
+    },
+    {
+      "senaryo": "k4",
+      "ad": "Değişen dosya yolu",
+      "degisiklik": "1.1.0: CSV dosyası cikti/ klasörüne yazılıyor.",
+      "once_a": {
+        "kapsam": {
+          "yuzde": 100.0,
+          "pay": 6,
+          "payda": 6
+        },
+        "bayat": {
+          "yuzde": 33.3,
+          "pay": 2,
+          "payda": 6
+        }
+      },
+      "once_b": {
+        "kapsam": {
+          "yuzde": 33.3,
+          "pay": 2,
+          "payda": 6
+        },
+        "bayat": {
+          "yuzde": 0.0,
+          "pay": 0,
+          "payda": 2
+        }
+      },
+      "sonra": {
+        "kapsam": {
+          "yuzde": 100.0,
+          "pay": 6,
+          "payda": 6
+        },
+        "bayat": {
+          "yuzde": 0.0,
+          "pay": 0,
+          "payda": 6
+        }
+      },
+      "jev": [
+        {
+          "bolum": "surum",
+          "secim": "bayat",
+          "olasiliklar": {
+            "bayat": 0.9505296310241261,
+            "guncel": 0.0042004038671811005,
+            "hicbiri": 0.03500618784751895,
+            "sil": 0.010263777261173767
+          },
+          "ms": 3736,
+          "hata": null
+        },
+        {
+          "bolum": "yardim",
+          "secim": "guncel",
+          "olasiliklar": {
+            "guncel": 0.9985107502693545,
+            "sil": 0.00021506727880925733,
+            "hicbiri": 0.0009769298791498361,
+            "bayat": 0.0002972525726865089
+          },
+          "ms": 3766,
+          "hata": null
+        },
+        {
+          "bolum": "ekle",
+          "secim": "guncel",
+          "olasiliklar": {
+            "guncel": 0.9991264603381574,
+            "bayat": 0.00023473128417555975,
+            "hicbiri": 0.0005400166008120612,
+            "sil": 0.00009879177685490055
+          },
+          "ms": 3719,
+          "hata": null
+        },
+        {
+          "bolum": "listele",
+          "secim": "guncel",
+          "olasiliklar": {
+            "bayat": 0.0005843230918026345,
+            "hicbiri": 0.0015155985429800571,
+            "guncel": 0.9976021561544529,
+            "sil": 0.00029792221076426146
+          },
+          "ms": 3422,
+          "hata": null
+        },
+        {
+          "bolum": "json",
+          "secim": "guncel",
+          "olasiliklar": {
+            "guncel": 0.9984565622357375,
+            "hicbiri": 0.0006987992198547332,
+            "bayat": 0.0006984500994151748,
+            "sil": 0.00014618844499270867
+          },
+          "ms": 3827,
+          "hata": null
+        },
+        {
+          "bolum": "disa_aktar",
+          "secim": "bayat",
+          "olasiliklar": {
+            "bayat": 0.9919978194848447,
+            "sil": 0.0016673917132136596,
+            "hicbiri": 0.005810130728046592,
+            "guncel": 0.0005246580738951299
+          },
+          "ms": 3499,
+          "hata": null
+        },
+        {
+          "bolum": "Büyük listeler",
+          "secim": "hicbiri",
+          "olasiliklar": {
+            "bayat": 0.007353495462843261,
+            "guncel": 0.026438258756609503,
+            "hicbiri": 0.9600806484134524,
+            "sil": 0.006127597367094702
+          },
+          "ms": 3718,
+          "hata": null
+        }
+      ],
+      "jev_ort_ms": 3669.6,
+      "jev_hata": 0,
+      "isabet": {
+        "yuzde": 100.0,
+        "pay": 7,
+        "payda": 7
+      },
+      "duzeltmeler": [
+        {
+          "bolum": "surum",
+          "islem": "düzelt",
+          "basarili": true,
+          "adimlar": [
+            "beklenen çıktı, komutun gerçek çıktısıyla güncellendi"
+          ]
+        },
+        {
+          "bolum": "disa_aktar",
+          "islem": "düzelt",
+          "basarili": true,
+          "adimlar": [
+            "beklenen çıktı, komutun gerçek çıktısıyla güncellendi"
+          ]
+        }
+      ],
+      "cli_toplam_ms": 8761
+    },
+    {
+      "senaryo": "k5",
+      "ad": "Kaldırılan özellik",
+      "degisiklik": "2.0.0: disa-aktar komutu kaldırıldı.",
+      "once_a": {
+        "kapsam": {
+          "yuzde": 100.0,
+          "pay": 5,
+          "payda": 5
+        },
+        "bayat": {
+          "yuzde": 50.0,
+          "pay": 3,
+          "payda": 6
+        }
+      },
+      "once_b": {
+        "kapsam": {
+          "yuzde": 40.0,
+          "pay": 2,
+          "payda": 5
+        },
+        "bayat": {
+          "yuzde": 50.0,
+          "pay": 1,
+          "payda": 2
+        }
+      },
+      "sonra": {
+        "kapsam": {
+          "yuzde": 100.0,
+          "pay": 5,
+          "payda": 5
+        },
+        "bayat": {
+          "yuzde": 0.0,
+          "pay": 0,
+          "payda": 5
+        }
+      },
+      "jev": [
+        {
+          "bolum": "surum",
+          "secim": "bayat",
+          "olasiliklar": {
+            "bayat": 0.9487020635245268,
+            "hicbiri": 0.03317854194780722,
+            "sil": 0.016144413159478486,
+            "guncel": 0.001974981368187671
+          },
+          "ms": 764,
+          "hata": null
+        },
+        {
+          "bolum": "yardim",
+          "secim": "bayat",
+          "olasiliklar": {
+            "bayat": 0.9037532001480499,
+            "sil": 0.025123657207015593,
+            "guncel": 0.004290345291401124,
+            "hicbiri": 0.0668327973535333
+          },
+          "ms": 1059,
+          "hata": null
+        },
+        {
+          "bolum": "ekle",
+          "secim": "guncel",
+          "olasiliklar": {
+            "hicbiri": 0.0005400166008120612,
+            "guncel": 0.9991264603381574,
+            "sil": 0.00009879177685490055,
+            "bayat": 0.00023473128417555975
+          },
+          "ms": 714,
+          "hata": null
+        },
+        {
+          "bolum": "listele",
+          "secim": "guncel",
+          "olasiliklar": {
+            "bayat": 0.0005843230918026345,
+            "sil": 0.00029792221076426146,
+            "hicbiri": 0.0015155985429800571,
+            "guncel": 0.9976021561544529
+          },
+          "ms": 778,
+          "hata": null
+        },
+        {
+          "bolum": "json",
+          "secim": "guncel",
+          "olasiliklar": {
+            "bayat": 0.0006984500994151748,
+            "sil": 0.00014618844499270867,
+            "hicbiri": 0.0006987992198547332,
+            "guncel": 0.9984565622357375
+          },
+          "ms": 699,
+          "hata": null
+        },
+        {
+          "bolum": "disa_aktar",
+          "secim": "sil",
+          "olasiliklar": {
+            "bayat": 0.006861848074806065,
+            "guncel": 0.0005812275313331922,
+            "sil": 0.9890311959553927,
+            "hicbiri": 0.003525728438468098
+          },
+          "ms": 481,
+          "hata": null
+        },
+        {
+          "bolum": "Büyük listeler",
+          "secim": "hicbiri",
+          "olasiliklar": {
+            "guncel": 0.026438258756609503,
+            "hicbiri": 0.9600806484134524,
+            "bayat": 0.007353495462843261,
+            "sil": 0.006127597367094702
+          },
+          "ms": 620,
+          "hata": null
+        }
+      ],
+      "jev_ort_ms": 730.7,
+      "jev_hata": 0,
+      "isabet": {
+        "yuzde": 100.0,
+        "pay": 7,
+        "payda": 7
+      },
+      "duzeltmeler": [
+        {
+          "bolum": "surum",
+          "islem": "düzelt",
+          "basarili": true,
+          "adimlar": [
+            "beklenen çıktı, komutun gerçek çıktısıyla güncellendi"
+          ]
+        },
+        {
+          "bolum": "yardim",
+          "islem": "düzelt",
+          "basarili": true,
+          "adimlar": [
+            "beklenen çıktı, komutun gerçek çıktısıyla güncellendi"
+          ]
+        },
+        {
+          "bolum": "disa_aktar",
+          "islem": "sil",
+          "basarili": true,
+          "adimlar": [
+            "sürüm notundaki kaldırma kaydıyla bölüm README’den çıkarıldı"
+          ]
+        }
+      ],
+      "cli_toplam_ms": 6198
+    }
+  ]
+}

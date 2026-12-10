@@ -17,10 +17,20 @@
 <!-- OLCUM:BASLA -->
 | Ölçüm (5 koşu ort.) | Önce-A: ayrıntılı, kontrolsüz | Önce-B: kısa README | Sonra: ayrıntılı + kontrol + Jev + düzeltme |
 |---|---|---|---|
-| Ayrıntı kapsamı (%) ↑ | ölçülecek | ölçülecek | ölçülecek |
-| Bayat yönerge oranı (%) ↓ | ölçülecek | ölçülecek | ölçülecek |
-| Jev karar süresi (ms) | — | — | ölçülecek |
+| Ayrıntı kapsamı (%) ↑ | 100.0 | 34.6 | 100.0 |
+| Bayat yönerge oranı (%) ↓ | 36.6 | 30.0 | 0.0 |
+| Jev karar süresi (ms) | — | — | 2474.2 |
+
+| Koşu | Proje değişikliği | Kapsam A / B / Sonra | Bayat A / B / Sonra | Jev ort. ms | Jev isabeti | CLI toplam ms |
+|---|---|---|---|---|---|---|
+| k1 | 1.1.0: listele için --bicim seçeneği --format oldu. | 100.0 (6/6) / 33.3 (2/6) / 100.0 (6/6) | 33.3 (2/6) / 0.0 (0/2) / 0.0 (0/6) | 3655.0 | 100.0 (7/7) | 7689 |
+| k2 | 1.1.0: ekle komutunun onay mesajı değişti. | 100.0 (6/6) / 33.3 (2/6) / 100.0 (6/6) | 33.3 (2/6) / 50.0 (1/2) / 0.0 (0/6) | 644.3 | 100.0 (7/7) | 5630 |
+| k3 | 1.1.0: yardim alt komutu help oldu. | 100.0 (6/6) / 33.3 (2/6) / 100.0 (6/6) | 33.3 (2/6) / 50.0 (1/2) / 0.0 (0/6) | 3671.3 | 100.0 (7/7) | 8657 |
+| k4 | 1.1.0: CSV dosyası cikti/ klasörüne yazılıyor. | 100.0 (6/6) / 33.3 (2/6) / 100.0 (6/6) | 33.3 (2/6) / 0.0 (0/2) / 0.0 (0/6) | 3669.6 | 100.0 (7/7) | 8761 |
+| k5 | 2.0.0: disa-aktar komutu kaldırıldı. | 100.0 (5/5) / 40.0 (2/5) / 100.0 (5/5) | 50.0 (3/6) / 50.0 (1/2) / 0.0 (0/5) | 730.7 | 100.0 (7/7) | 6198 |
 <!-- OLCUM:BITIR -->
+
+**Sonuç (10 Aralık 2026, Gemini Decision 1, Ruby 3.4.7, Windows 11).** Hipotez beş koşunun beşinde tuttu: ayrıntı kapsamı %100'de kalırken bayat yönerge oranı %36,6'dan %0'a indi. Kısa README kapsamı %34,6'ya düşürdü, buna rağmen bayatlıktan kurtulamadı (%30). Ayrıntıyı azaltmak çelişkiyi çözmüyor. Jev 35 kararın 35'inde senaryonun bilinen gerçeğini seçti, buna 5 `Hiçbiri` dahil. Karar süresi koşudan koşuya 644 ms ile 3.671 ms arasında değişti. Bu süre uçtan uca ölçülüyor ve ağ ile sağlayıcı tarafındaki bekleme de içinde.
 
 ```sh
 ruby uygulama.rb            # canlı demo: senaryo seç → kontrol → Jev (ms) → düzelt → yeniden kontrol → karne
@@ -35,6 +45,7 @@ ruby -Itest test/dokuman_test.rb
 - Doğrulayıcı yalnızca `ruby gorev.rb ...` komutlarını çalıştırıyor. Kabuk boru hatları, ortam değişkenleri, ağ veya kurulum (`bundle install`) gerektiren komutlar kapsam dışında.
 - Otomatik düzeltme iki kanıtla sınırlı: sürüm notundaki "`eski` … `yeni` oldu" kalıbı ve komutun gerçek çıktısı. Bunlar yetmiyorsa CLI "elle düzeltme gerekli" der.
 - "Bayat oranı"nın gerçeği yeniden çalıştırılan kontrollerden gelir. Doğrulayıcının senaryoların bilinen gerçeğiyle birebir eşleştiği testte gösterildi (`test_her_senaryoda_dogrulayici_bilinen_gercegi_bulur`), ama kontrolün göremediği anlam hataları (örneğin yanlış açıklama metni) ölçülmüyor.
+- Ölçüm tek bir sağlayıcıyla yapıldı (Gemini Decision 1). OpenRouter Jev ile tekrarlanmadı. Karar sürelerindeki büyük oynaklığın nedenini (sağlayıcı önbelleği veya ağ) ayrıştıramadım.
 - Kullanıcı ile model karşılaştırması bu ödevde yok. Karne yalnızca Jev'in senaryo gerçeğine göre isabetini gösteriyor.
 - Windows'ta her komut yeni bir Ruby süreci başlattığı için çevrimdışı test süiti yaklaşık 50 saniye sürüyor.
 
