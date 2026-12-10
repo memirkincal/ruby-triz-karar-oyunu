@@ -1,0 +1,98 @@
+# Ölçüm deneyinin sabitleri. Deney başlamadan yazıldı, sonuçlara göre değiştirilmez.
+#
+# hedef_gorevler: README'nin anlatması gereken görevler (kapsam metriğinin paydası).
+#   Bir senaryoda kaldırılan özellik (kaldirilan) o koşunun paydasından çıkar; çünkü artık
+#   var olmayan bir görevi anlatmak kapsam sayılmaz. Kural üç akışa da aynı uygulanır.
+# gercek: Senaryonun bilinen gerçek durumu. Jev etiketleri ölçümün gerçeğini belirlemez;
+#   bu tablo Jev'in isabetini puanlamak ve doğrulayıcıyı test etmek için kullanılır.
+#   Listede olmayan kontrol bölümleri "guncel" sayılır.
+# degisiklikler: ornek_proje/ kopyasına uygulanan değişiklikler. Her "eski" metin
+#   dosyada tam bir kez geçmelidir.
+hedef_gorevler: [surum, yardim, ekle, listele, json, disa_aktar]
+
+senaryolar:
+  - kod: k1
+    ad: Yeni komut bayrağı
+    ozet: "1.1.0: listele için --bicim seçeneği --format oldu."
+    kaldirilan: []
+    gercek: { surum: bayat, json: bayat }
+    degisiklikler:
+      - dosya: gorev.rb
+        eski: "SURUM = '1.0.0'"
+        yeni: "SURUM = '1.1.0'"
+      - dosya: gorev.rb
+        eski: "in ['--bicim', 'json']"
+        yeni: "in ['--format', 'json']"
+      - dosya: CHANGELOG.md
+        eski: "# Sürüm notları\n"
+        yeni: "# Sürüm notları\n\n## 1.1.0\n- Değişti: `--bicim` seçeneği `--format` oldu.\n"
+
+  - kod: k2
+    ad: Değişen örnek çıktı
+    ozet: "1.1.0: ekle komutunun onay mesajı değişti."
+    kaldirilan: []
+    gercek: { surum: bayat, ekle: bayat }
+    degisiklikler:
+      - dosya: gorev.rb
+        eski: "SURUM = '1.0.0'"
+        yeni: "SURUM = '1.1.0'"
+      - dosya: gorev.rb
+        eski: "puts \"Eklendi: ##{gorev.fetch('id')} #{gorev.fetch('baslik')}\""
+        yeni: "puts \"✓ ##{gorev.fetch('id')} eklendi: #{gorev.fetch('baslik')}\""
+      - dosya: CHANGELOG.md
+        eski: "# Sürüm notları\n"
+        yeni: "# Sürüm notları\n\n## 1.1.0\n- Değişti: `ekle` onay mesajı işaretle başlıyor.\n"
+
+  - kod: k3
+    ad: Yeniden adlandırılan alt komut
+    ozet: "1.1.0: yardim alt komutu help oldu."
+    kaldirilan: []
+    gercek: { surum: bayat, yardim: bayat }
+    degisiklikler:
+      - dosya: gorev.rb
+        eski: "SURUM = '1.0.0'"
+        yeni: "SURUM = '1.1.0'"
+      - dosya: gorev.rb
+        eski: "when 'yardim'"
+        yeni: "when 'help'"
+      - dosya: gorev.rb
+        eski: "disa-aktar, yardim\n"
+        yeni: "disa-aktar, help\n"
+      - dosya: CHANGELOG.md
+        eski: "# Sürüm notları\n"
+        yeni: "# Sürüm notları\n\n## 1.1.0\n- Değişti: `yardim` alt komutu `help` oldu.\n"
+
+  - kod: k4
+    ad: Değişen dosya yolu
+    ozet: "1.1.0: CSV dosyası cikti/ klasörüne yazılıyor."
+    kaldirilan: []
+    gercek: { surum: bayat, disa_aktar: bayat }
+    degisiklikler:
+      - dosya: gorev.rb
+        eski: "SURUM = '1.0.0'"
+        yeni: "SURUM = '1.1.0'"
+      - dosya: gorev.rb
+        eski: "hedef = 'gorevler.csv'"
+        yeni: "hedef = 'cikti/gorevler.csv'\n  Dir.mkdir('cikti') unless Dir.exist?('cikti')"
+      - dosya: CHANGELOG.md
+        eski: "# Sürüm notları\n"
+        yeni: "# Sürüm notları\n\n## 1.1.0\n- Değişti: `disa-aktar` CSV dosyasını `cikti/gorevler.csv` yoluna yazıyor.\n"
+
+  - kod: k5
+    ad: Kaldırılan özellik
+    ozet: "2.0.0: disa-aktar komutu kaldırıldı."
+    kaldirilan: [disa_aktar]
+    gercek: { surum: bayat, yardim: bayat, disa_aktar: sil }
+    degisiklikler:
+      - dosya: gorev.rb
+        eski: "SURUM = '1.0.0'"
+        yeni: "SURUM = '2.0.0'"
+      - dosya: gorev.rb
+        eski: "tamamla, disa-aktar, yardim"
+        yeni: "tamamla, yardim"
+      - dosya: gorev.rb
+        eski: "when 'disa-aktar'\n"
+        yeni: "when 'disa-aktar-kaldirildi'\n"
+      - dosya: CHANGELOG.md
+        eski: "# Sürüm notları\n"
+        yeni: "# Sürüm notları\n\n## 2.0.0\n- Kaldırıldı: `disa-aktar` komutu. Dışa aktarmak için JSON çıktısını kullanın.\n"

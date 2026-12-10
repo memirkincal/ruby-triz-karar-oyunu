@@ -1,0 +1,4 @@
+[
+  { "id": 1, "baslik": "README'yi oku", "bitti": true },
+  { "id": 2, "baslik": "Testleri çalıştır", "bitti": false }
+]

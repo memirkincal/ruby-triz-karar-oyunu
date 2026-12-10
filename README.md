@@ -1,55 +1,73 @@
-# TRIZ Karar Oyunu
+# Vaka 30: Örnek bir Ruby projesi — README ayrıntılandıkça bayatlıyor
 
-Ruby terminalinde bir yazılım mühendisliği problemi seçin, iyileştirmenin hangi özelliği bozabileceğini düşünün ve TRIZ matrisinden bir çözüm adayı belirleyin. Gemini Decision 1 veya TypeSafe Jev her aşamada aynı adayları kendi olasılıklarıyla değerlendirir. Tur sonunda karne seçimlerinizi karşılaştırır.
+**YZM379 Ödev 7 · Mustafa Emir Kincal** · README komutlarını çalıştırıp doğrulayan Ruby CLI · Ruby 3.4
 
-## Kurulum ve çalıştırma
+| Vaka kartı | |
+|---|---|
+| **Problem** | `gorev` adlı örnek CLI'ın README'si her görevi komut ve beklenen çıktıyla anlatıyor. Komutlar ve çıktılar değiştikçe README eski yönergeler vermeye devam ediyor. |
+| **Kim etkileniyor?** | Projeyi yeni kuran geliştirici ve yönergelerin bakımını yapan ekip |
+| **İyileşen** | Doküman ayrıntı kapsamı (%) = komutu ve beklenen çıktısı yazılı hedef görev / hedef görev × 100 |
+| **Bozulan** | Bayat yönerge oranı (%) = kontrolü başarısız belgeli bölüm / kontrollü belgeli bölüm × 100 |
+| **TRIZ #25 Self-servis** | README'nin kendisi test olur. `<!-- kontrol: ... -->` ile işaretli `sh` ve `text` blokları, örnek projenin temiz kopyasında çalıştırılan kontrollere dönüşür. Ayrıntıyı azaltmadan bayatlığı görünür kılar. |
+| **TRIZ #23 Geri besleme** | Başarısız kontrol bölümü, çıkış kodunu, beklenen ve gerçekleşen çıktıyı raporlar. Onaylanan düzeltmeden sonra (sürüm notundaki yeniden adlandırma ya da gerçek çıktı) belge baştan yeniden doğrulanır. |
+| **Jev karar noktası** | "Bu README bölümü, güncel proje davranışı ve kontrol sonuçları ışığında hangi işlem veya durumu gerektiriyor?" → `[Güncel, Bayat, Sil, Hiçbiri]` ([data/secenekler.yml](data/secenekler.yml)) |
 
-Ruby 3.4 ve Minitest gerekir. `ruby -v` ile sürümü kontrol edin. `require 'minitest/autorun'` yüklenemiyorsa `gem install minitest` ile kurun.
+**Ölçüm (5 eşleştirilmiş koşu, [ham sonuçlar](sonuclar/olcum.json)).** Önce-A: aynı ayrıntılı README, proje değiştikten sonra kontrol ve düzeltme yapılmadan. Önce-B: yalnızca yardım ve ekle görevlerini anlatan kısa README. Sonra: ayrıntılı README + komut kontrolü + Jev kararı + onaylı düzeltme ve yeniden kontrol.
 
-Bir sağlayıcının anahtarını ortam değişkeni olarak tanımlayın. İki anahtar da tanımlıysa CLI Google’ı kullanır.
-
-- `GEMINI_API_KEY` ile doğrudan Gemini Decision 1 kullanılır. Google bu model için ücretsiz katman sunuyor. [Google AI Studio anahtarları](https://aistudio.google.com/apikey) · [Google duyurusu](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/)
-- `OPENROUTER_API_KEY` ile TypeSafe Jev 1.14 kullanılır. Giriş tokenları ücretlidir. [OpenRouter anahtarları](https://openrouter.ai/settings/keys) · [Model fiyatı](https://openrouter.ai/typesafe/jev-1.14/)
-
-Windows kullanıcı ortam değişkeni kullanıyorsanız değişiklikten sonra yeni bir terminal açın. Anahtarı betiklere, dosyalara veya komut geçmişine yazmayın.
+<!-- OLCUM:BASLA -->
+| Ölçüm (5 koşu ort.) | Önce-A: ayrıntılı, kontrolsüz | Önce-B: kısa README | Sonra: ayrıntılı + kontrol + Jev + düzeltme |
+|---|---|---|---|
+| Ayrıntı kapsamı (%) ↑ | ölçülecek | ölçülecek | ölçülecek |
+| Bayat yönerge oranı (%) ↓ | ölçülecek | ölçülecek | ölçülecek |
+| Jev karar süresi (ms) | — | — | ölçülecek |
+<!-- OLCUM:BITIR -->
 
 ```sh
-ruby yenilik.rb
-ruby -Itest test/innovation_test.rb
+ruby uygulama.rb            # canlı demo: senaryo seç → kontrol → Jev (ms) → düzelt → yeniden kontrol → karne
+ruby uygulama.rb kontrol k1 # yalnızca komut kontrolü, API anahtarı gerekmez
+ruby uygulama.rb olc        # 5 koşuluk ölçüm; yukarıdaki tabloyu ve sonuclar/olcum.json'u yazar
+ruby -Itest test/dokuman_test.rb
 ```
 
-1. Yavaş API için `1`, AI destekli kod inceleme kuyruğu için `2` girin ya da kendi probleminizi yazın. Bu metin karar için seçili API sağlayıcısına gönderilir.
-2. İyileştirilecek özelliği ve ardından olumsuz etkilenebilecek özelliği seçin.
-3. İki özelliğin oluşturduğu çelişki için sunulan TRIZ adaylarından birini seçin.
-4. Karneyi okuyun ve `e` ile yeni tur açın. Bir menüden `q` ile çıkabilirsiniz. Rengi kapatmak için `NO_COLOR` tanımlayın.
+## Yapamadıklarım
 
-Model, her seçim ekranı açıkken `choice` türünde bir Decisions API isteğiyle değerlendirme yapar. Sonraki menünün bağlamını kullanıcının önceki seçimi belirler. `Diğer` veya `Hiçbiri / belirsiz` kararı kullanıcıdan ya da modelden geldiğinde tur çözüm önermeden kapanır. API hatası veya geçersiz yanıt da turu durdurur. [Google Decisions API](https://aistudio.google.com/api-reference/decisions) · [Jev API ve yanıt biçimi](https://openrouter.ai/blog/insights/what-is-jev/)
+- Ölçüm yalnızca hazırladığım örnek projede ve beş yapay değişiklik senaryosunda yapıldı. Gerçek bir açık kaynak projenin README'sinde denenmedi.
+- Doğrulayıcı yalnızca `ruby gorev.rb ...` komutlarını çalıştırıyor. Kabuk boru hatları, ortam değişkenleri, ağ veya kurulum (`bundle install`) gerektiren komutlar kapsam dışında.
+- Otomatik düzeltme iki kanıtla sınırlı: sürüm notundaki "`eski` … `yeni` oldu" kalıbı ve komutun gerçek çıktısı. Bunlar yetmiyorsa CLI "elle düzeltme gerekli" der.
+- "Bayat oranı"nın gerçeği yeniden çalıştırılan kontrollerden gelir. Doğrulayıcının senaryoların bilinen gerçeğiyle birebir eşleştiği testte gösterildi (`test_her_senaryoda_dogrulayici_bilinen_gercegi_bulur`), ama kontrolün göremediği anlam hataları (örneğin yanlış açıklama metni) ölçülmüyor.
+- Kullanıcı ile model karşılaştırması bu ödevde yok. Karne yalnızca Jev'in senaryo gerçeğine göre isabetini gösteriyor.
+- Windows'ta her komut yeni bir Ruby süreci başlattığı için çevrimdışı test süiti yaklaşık 50 saniye sürüyor.
 
-## Fortune 500 vakası · Workday Sana
+---
 
-Workday, 2026 Fortune 500 listesinde 430. sırada. Şirket, 13 Ekim 2026’da kullanıma sunulduğunu duyurduğu Workday Home deneyiminde Sana’nın, çalışanların doğal dille ifade ettiği istekleri uygun arayüzlerle karşılamak için TypeSafe Jev kullandığını açıklıyor. Örneğin toplantı planlamak isteyen bir çalışan, takvimi açmak için ayrı bir menü aramak zorunda kalmadan etkileşimli takvimi görebiliyor. [Fortune Workday profili](https://fortune.com/company/workday/) · [Workday duyurusu](https://investor.workday.com/news-and-events/press-releases/news-details/2026/Sana-Is-the-New-Workday-Home-A-Dynamic-Agentic-Experience-Built-to-Finish-the-Work-Not-Just-Answer-Questions/default.aspx)
+## Nasıl çalışır?
 
-Workday’in yapay zekâ yöneticisi Joel Hellermark, Jev’in mevcut tasarım bileşenleri arasından seçim yaptığını ve hızı buna bağladığını anlatıyor. Bu aşamanın görevi bir bileşen seçmek olduğu için karar modeli, genel amaçlı bir üretken modelin yanıtını üretmesini ve uygulamanın o yanıtı bileşene çevirmesini gerektirmeyen yapılandırılmış bir yol sunuyor. Bu teknik gerekçe, açıklanan işleyişe dayanıyor. Workday duyurusu bu kullanım için sayısal gecikme ölçümü vermiyor. [Workday yöneticisinin açıklaması](https://www.reworked.co/talent-management/workday-is-rebuilding-itself-around-sana-and-its-agents/?trk=public_post_comment-text) · [OpenRouter’ın karar modeli açıklaması](https://openrouter.ai/blog/insights/what-is-jev/)
+1. [ornek_proje/](ornek_proje/), görevleri JSON dosyasında tutan küçük bir CLI ve ayrıntılı [README](ornek_proje/README.md) içerir. Altı hedef görev sabittir: `surum, yardim, ekle, listele, json, disa_aktar` ([data/senaryolar.yml](data/senaryolar.yml)). README'deki "Büyük listeler" bölümü bilerek kontrolsüz bırakıldı ve `Hiçbiri` örneği olarak kullanılıyor.
+2. Her senaryo, projenin geçici bir kopyasında `gorev.rb` ve `CHANGELOG.md` dosyalarını değiştirir: yeni komut bayrağı (k1), değişen örnek çıktı (k2), yeniden adlandırılan alt komut (k3), değişen dosya yolu (k4), kaldırılan özellik (k5). Her senaryoda en az dört bölüm güncel kalır, böylece yanlış uyarılar da görülebilir.
+3. [KomutKontrolu](lib/komut_kontrolu.rb), README komutlarını kabuk kullanmadan (`Open3`, dizi argümanlarıyla) proje kopyasında çalıştırır. Sonucu `GEÇTİ`, `çıkış kodu`, `çıktı farkı` veya `kontrol yok` olarak etiketler.
+4. [BolumKarari](lib/bolum_karari.rb) her bölüm için Jev'e bölümün başlığını, amacını, komutunu, kontrol sonucunu ve ilgili sürüm notlarını gönderir. Kararlar ayrı `Thread`'lerde istenir ve her birinin süresi `CLOCK_MONOTONIC` ile ölçülür. Çıktıda **kontrol sonucu** (teknik) ile **Jev önerisi** (bakım kararı) ayrı başlıklarla gösterilir.
+5. [Geri besleme](lib/duzeltici.rb) adımında `Bayat` kararı için geliştiriciden onay istenir. Onay gelirse komut ve beklenen çıktı düzeltilir, ardından tüm README yeniden kontrol edilir. `Sil` yalnızca sürüm notlarında `Kaldırıldı:` kanıtı varsa uygulanır. Geçici hata tek başına silme gerekçesi sayılmaz. `Hiçbiri` seçildiğinde karar açık kalır ve ikinci en olası seçenek uygulanmaz. Asıl README'ye dokunulmaz, düzeltilmiş kopya `sonuclar/` altına yazılır.
+6. Karne; önce/sonra kapsamı, bayat oranını, karar sayımını, Jev süresini (ortalama, en kısa, en uzun), Jev isabetini, CLI toplam süresini ve rozeti (`Taze README`, `Bakımlı`, `Tozlanmış`, `Arşivlik`) gösterir.
 
-## Karne ve gecikme
+**Ölçüm kuralları (deneyden önce sabitlendi).** Kaldırılan bir özellik o koşunun kapsam paydasından üç akışta da çıkarılır, çünkü artık var olmayan bir görevi anlatmak kapsam sayılmaz. Bayat oranının paydası README'deki kontrollü bölüm sayısıdır, kaldırılan özelliği anlatan bölüm silinene kadar bu sayıya dahildir. `olc` modunda Jev'in her `Bayat` ve `Sil` önerisi onaylanmış kabul edilir. Jev yanlış karar verirse bu sonuç `Sonra` sütununa olduğu gibi yansır.
 
-Karne her aşama için iki güçlü adayı, olasılıklarını ve yerel uçtan uca API süresini milisaniye cinsinden gösterir. Ceza, `round(10 × (en yüksek olasılık − seçimin olasılığı))` formülüyle hesaplanır. Puanlar karar modeliyle uyumu gösterir. Üç aşamada da sıfır ceza `Tam Uyum` rozeti kazandırır.
+## Kurulum
 
-OpenRouter’ın 60 destek talebini sınıflandırdığı ayrı karşılaştırmada medyan süreler Jev 1.13 için 194 ms, GPT Luna için 1.106 ms ve Claude Opus için 1.957 ms. Karne bunları yayımlanmış referans olarak verir. Yerel ölçüm seçili modele yapılan çağrının ağ ve bağlantı süresini de içerir. [OpenRouter ölçümü](https://openrouter.ai/blog/tutorials/jev-vs-llm-when-to-use-each/)
+Ruby 3.4 ve Minitest gerekir. Komutları depo kökünden çalıştırın. Karar modeli için bir anahtarı ortam değişkeni olarak tanımlayın. İkisi de tanımlıysa Google kullanılır.
 
-### Örnek terminal çıktısı
+- `GEMINI_API_KEY`: Google Gemini Decision 1 (ücretsiz katman). [Google AI Studio](https://aistudio.google.com/apikey)
+- `OPENROUTER_API_KEY`: TypeSafe Jev 1.14 (giriş tokenları ücretli). [OpenRouter](https://openrouter.ai/settings/keys)
 
-Bu karne 2 Aralık 2026’da Google Gemini Decisions API üzerinden tamamlanan **Yavaş API** turundan alındı. Süreler bu çalıştırmada ölçülen uçtan uca değerlerdir.
+Anahtar `ENV.fetch` ile okunur. Koda, dosyaya veya Git geçmişine yazılmaz. Anahtar olmadan `kontrol` modu ve testler çalışır.
 
-```text
-KARNE
-Aşama | Sen | En güçlü iki aday (Gemini Decision 1) | Ceza | API
-2. Problem | Yanıt gecikmesi | Yanıt gecikmesi %89.8 / Kaynak tüketimi %6.7 | 0 | 3661 ms
-3. Çelişki | Kaynak tüketimi | Kaynak tüketimi %82.4 / Doğruluk ve güvenilirlik %6.2 | 0 | 487 ms
-3. TRIZ çözümü | Boyut sınırlı önbellek (3, yerel kalite) | Boyut sınırlı önbellek (3, yerel kalite) %96.7 / Diğer %1.4 | 0 | 407 ms
-Toplam ceza 0 / 30 (3 puanlanan aşama)
-Rozet: Tam Uyum
-OpenRouter karşılaştırması (60 destek talebi, yayımlanmış medyan): Jev 1.13 194 ms | GPT Luna 1.106 ms | Claude Opus 1.957 ms
-Seçtiğiniz TRIZ adayı — Boyut sınırlı önbellek (3, yerel kalite): en sıcak veriyi küçük bir bellek katmanında tut
-Yeni tur? (e/H) >
-```
+## Dosyalar
+
+| Yol | İçerik |
+|---|---|
+| [uygulama.rb](uygulama.rb) | Giriş noktası: demo, `kontrol`, `olc` |
+| [lib/](lib/) | `readme_belgesi`, `komut_kontrolu`, `senaryo`, `bolum_karari`, `duzeltici`, `olcum`, `dokuman_cli`, `decision_client` (Ödev 6'dan) |
+| [data/](data/) | Jev seçenekleri ve deney senaryoları |
+| [test/dokuman_test.rb](test/dokuman_test.rb) | Sahte modelle, ağa çıkmayan 18 test |
+| [docs/odev-6-triz-karar-oyunu.md](docs/odev-6-triz-karar-oyunu.md) | Önceki ödev (`ruby yenilik.rb`, `ruby -Itest test/innovation_test.rb`) |
+
+Atıf: Jev + TRIZ fikri: YZM379, Dr. Nurettin Şenyer. TRIZ kaynakları: K. Rea, "TRIZ and Software — 40 Principle Analogies" (2001); D. Mann, "TRIZ For Software?" (2004).

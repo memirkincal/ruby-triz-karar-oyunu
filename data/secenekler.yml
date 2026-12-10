@@ -1,0 +1,19 @@
+# Jev karar noktası: her README bölümü için kapalı seçenekli karar.
+soru: >-
+  Bu README bölümü, güncel proje davranışı ve kontrol sonuçları ışığında hangi işlem veya
+  durumu gerektiriyor? Komut kontrolü teknik kanıttır. "sil" yalnızca sürüm notlarında
+  özelliğin kaldırıldığına dair kanıt varsa uygundur; geçici hata veya eksik önkoşul
+  silme kanıtı değildir. Kanıt yetersizse veya hiçbir seçenek uymuyorsa "hicbiri" seç.
+secenekler:
+  - kod: guncel
+    etiket: Güncel
+    olcut: Komut başarıyla çalışıyor ve çıktısı README'deki beklenen çıktıyla aynı; bölüm mevcut sürümle uyumlu.
+  - kod: bayat
+    etiket: Bayat
+    olcut: Bölümün amacı hâlâ geçerli ama komut, seçenek veya örnek çıktı mevcut sürümle uyuşmuyor; düzeltilmeli.
+  - kod: sil
+    etiket: Sil
+    olcut: Bölüm, sürüm notlarında kaldırıldığı açıkça yazan bir özelliği anlatıyor; bölüm kaldırılmalı.
+  - kod: hicbiri
+    etiket: Hiçbiri
+    olcut: Kanıt yetersiz (örneğin çalıştırılabilir kontrol yok) veya seçeneklerin hiçbiri uymuyor; karar açık bırakılmalı.
