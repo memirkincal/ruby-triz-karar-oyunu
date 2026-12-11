@@ -20,6 +20,8 @@ class DokumanCLI
   ISARET = { gecti: '✓', kontrol_yok: '·' }.freeze
   OLCUM_BASLA = '<!-- OLCUM:BASLA -->'
   OLCUM_BITIR = '<!-- OLCUM:BITIR -->'
+  OLCUM_AYRINTI_BASLA = '<!-- OLCUM_AYRINTI:BASLA -->'
+  OLCUM_AYRINTI_BITIR = '<!-- OLCUM_AYRINTI:BITIR -->'
 
   def initialize(kok:, karar: nil, girdi: $stdin, cikti: $stdout, kontrol: KomutKontrolu.new)
     @kok = kok
@@ -102,8 +104,13 @@ class DokumanCLI
       @cikti.puts hatalar.empty? ? "#{ortalama_ms(kosu)} ms" : "Jev hatası: #{hatalar.first.hata}"
       satir(senaryo, kisa, kosu)
     end
+    if satirlar.any? { it.fetch(:jev_hata).positive? }
+      @cikti.puts 'Ölçüm tamamlanamadı. Önceki ölçüm sonuçları korundu.'
+      return 1
+    end
+
     sonuc_yaz(satirlar)
-    satirlar.any? { it.fetch(:jev_hata).positive? } ? 1 : 0
+    0
   end
 
   private
@@ -223,15 +230,25 @@ class DokumanCLI
   def oran_h(oran) = { yuzde: oran.yuzde, pay: oran.pay, payda: oran.payda }
 
   def sonuc_yaz(satirlar)
-    FileUtils.mkdir_p(yol('sonuclar'))
-    File.write(yol('sonuclar/olcum.json'), JSON.pretty_generate(olcum_zarfi(satirlar)))
-    tablo = olcum_tablosu(satirlar)
+    sonuc = olcum_zarfi(satirlar)
+    ozet = olcum_ozeti(satirlar)
+    ayrinti = olcum_ayrintilari(sonuc)
     readme = yol('README.md')
     metin = File.read(readme, encoding: 'UTF-8')
-    desen = /#{Regexp.escape(OLCUM_BASLA)}.*?#{Regexp.escape(OLCUM_BITIR)}/m
-    File.write(readme, metin.sub(desen) { "#{OLCUM_BASLA}\n#{tablo}#{OLCUM_BITIR}" }) if metin.match?(desen)
-    @cikti.puts "\n#{tablo}"
+    metin = olcum_bolumunu_guncelle(metin, OLCUM_BASLA, OLCUM_BITIR, ozet)
+    metin = olcum_bolumunu_guncelle(metin, OLCUM_AYRINTI_BASLA, OLCUM_AYRINTI_BITIR, ayrinti)
+
+    FileUtils.mkdir_p(yol('sonuclar'))
+    File.write(yol('sonuclar/olcum.json'), JSON.pretty_generate(sonuc), encoding: 'UTF-8')
+    File.write(readme, metin, encoding: 'UTF-8')
+    @cikti.puts "\n#{ozet}\n#{ayrinti}"
     @cikti.puts 'Ham sonuçlar: sonuclar/olcum.json · README tablosu güncellendi.'
+  end
+
+  def olcum_bolumunu_guncelle(metin, basla, bitir, icerik)
+    desen = /#{Regexp.escape(basla)}.*?#{Regexp.escape(bitir)}/m
+    metin.sub!(desen) { "#{basla}\n#{icerik}#{bitir}" } ||
+      raise(ArgumentError, "README ölçüm işaretleri eksik (#{basla}).")
   end
 
   def olcum_zarfi(satirlar)
@@ -239,21 +256,26 @@ class DokumanCLI
       model: @karar.model_etiketi, kosular: satirlar }
   end
 
-  def olcum_tablosu(satirlar)
+  def olcum_ozeti(satirlar)
     ort = ->(akis, metrik) { Olcum.ortalama(satirlar.map { it.dig(akis, metrik, :yuzde) }) }
-    oran = ->(h) { "#{h.fetch(:yuzde)} (#{h.fetch(:pay)}/#{h.fetch(:payda)})" }
-    basari = satirlar.select { it.fetch(:jev_hata).zero? }
-    ozet = <<~MD
-      | Ölçüm (#{satirlar.size} koşu ort.) | Önce-A: ayrıntılı, kontrolsüz | Önce-B: kısa README | Sonra: ayrıntılı + kontrol + Jev + düzeltme |
+    <<~MD
+      | Ölçüm (#{satirlar.size} koşu ort.) | Önce-A | Önce-B | Sonra |
       |---|---|---|---|
       | Ayrıntı kapsamı (%) ↑ | #{ort.(:once_a, :kapsam)} | #{ort.(:once_b, :kapsam)} | #{ort.(:sonra, :kapsam)} |
       | Bayat yönerge oranı (%) ↓ | #{ort.(:once_a, :bayat)} | #{ort.(:once_b, :bayat)} | #{ort.(:sonra, :bayat)} |
-      | Jev karar süresi (ms) | — | — | #{Olcum.ortalama(basari.map { it.fetch(:jev_ort_ms) })} |
+      | Model karar süresi (ms) | — | — | #{Olcum.ortalama(satirlar.map { it.fetch(:jev_ort_ms) })} |
+    MD
+  end
 
-      | Koşu | Proje değişikliği | Kapsam A / B / Sonra | Bayat A / B / Sonra | Jev ort. ms | Jev isabeti | CLI toplam ms |
+  def olcum_ayrintilari(sonuc)
+    oran = ->(h) { "#{h.fetch(:yuzde)} (#{h.fetch(:pay)}/#{h.fetch(:payda)})" }
+    baslik = <<~MD
+      **Ölçüm kaydı** — #{sonuc.fetch(:tarih)} · #{sonuc.fetch(:model)} · Ruby #{sonuc.fetch(:ruby)}
+
+      | Koşu | Proje değişikliği | Kapsam A / B / Sonra | Bayat A / B / Sonra | Model ort. ms | Model isabeti | CLI toplam ms |
       |---|---|---|---|---|---|---|
     MD
-    ozet + satirlar.map do |s|
+    baslik + sonuc.fetch(:kosular).map do |s|
       "| #{s[:senaryo]} | #{s[:degisiklik]} | #{oran.(s.dig(:once_a, :kapsam))} / #{oran.(s.dig(:once_b, :kapsam))} / " \
         "#{oran.(s.dig(:sonra, :kapsam))} | #{oran.(s.dig(:once_a, :bayat))} / #{oran.(s.dig(:once_b, :bayat))} / " \
         "#{oran.(s.dig(:sonra, :bayat))} | #{s[:jev_ort_ms]} | #{oran.(s[:isabet])} | #{s[:cli_toplam_ms]} |\n"
