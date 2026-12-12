@@ -1,0 +1,49 @@
+k3 terminal çıktı örneği — ruby uygulama.rb k3
+10 Aralık 2026 tarihli Gemini Decision 1 kararları ve karar süreleri sonuclar/olcum.json dosyasından yeniden oynatıldı.
+Komut kontrolleri ve yeniden kontroller yerelde çalıştırıldı. CLI toplam süresi bu çevrimdışı çalıştırmaya aittir.
+
+Senaryo k3 — Yeniden adlandırılan alt komut: 1.1.0: yardim alt komutu help oldu.
+
+[1] KOMUT KONTROLÜ (teknik sonuç, Jev'den bağımsız)
+  ✗ Sürümü görmek            BAŞARISIZ: çıkış kodu 0 ama çıktı README ile uyuşmuyor
+      komut      : ruby gorev.rb --version
+      beklenen   : gorev 1.0.0
+      gerçekleşen: gorev 1.1.0
+  ✗ Yardım                   BAŞARISIZ: çıkış kodu 1
+      komut      : ruby gorev.rb yardim
+      beklenen   : Kullanım: ruby gorev.rb <komut> [argümanlar] ⏎ Komutlar: ekle, listele, tamamla, disa-aktar, yardim
+      gerçekleşen: Bilinmeyen komut: yardim
+  ✓ Görev eklemek            GEÇTİ: çıkış kodu 0, çıktı beklenenle aynı
+  ✓ Görevleri listelemek     GEÇTİ: çıkış kodu 0, çıktı beklenenle aynı
+  ✓ JSON çıktısı             GEÇTİ: çıkış kodu 0, çıktı beklenenle aynı
+  ✓ CSV'ye dışa aktarmak     GEÇTİ: çıkış kodu 0, çıktı beklenenle aynı
+  · Büyük listeler           KONTROL YOK: bölümde çalıştırılabilir komut yok
+
+[2] JEV ÖNERİSİ (karar modeli: olasılıklar ve karar süresi)
+  Sürümü görmek            → Bayat     3733 ms   [Bayat %95.1 · Hiçbiri %3.5 · Sil %1.0]
+  Yardım                   → Bayat     3468 ms   [Bayat %97.0 · Sil %1.5 · Hiçbiri %1.4]
+  Görev eklemek            → Güncel    3622 ms   [Güncel %99.9 · Hiçbiri %0.1 · Bayat %0.0]
+  Görevleri listelemek     → Güncel    3731 ms   [Güncel %99.8 · Hiçbiri %0.2 · Bayat %0.1]
+  JSON çıktısı             → Güncel    3700 ms   [Güncel %99.8 · Hiçbiri %0.1 · Bayat %0.1]
+  CSV'ye dışa aktarmak     → Güncel    3714 ms   [Güncel %99.9 · Hiçbiri %0.1 · Bayat %0.0]
+  Büyük listeler           → Hiçbiri   3731 ms   [Hiçbiri %96.0 · Güncel %2.6 · Bayat %0.7]
+
+[3] GERİ BESLEME (son karar geliştiricide)
+    Sürümü görmek: Jev 'Bayat' dedi. Komut/çıktı düzeltilip yeniden kontrol edilsin mi? (e/H) > e
+      beklenen çıktı, komutun gerçek çıktısıyla güncellendi
+      yeniden kontrol: ✓ GEÇTİ
+    Yardım: Jev 'Bayat' dedi. Komut/çıktı düzeltilip yeniden kontrol edilsin mi? (e/H) > e
+      komut: `ruby gorev.rb yardim` → `ruby gorev.rb help` (sürüm notundaki yeniden adlandırma)
+      beklenen çıktı, komutun gerçek çıktısıyla güncellendi
+      yeniden kontrol: ✓ GEÇTİ
+  Büyük listeler: Jev 'Hiçbiri' dedi. Karar açık bırakıldı, ikinci seçenek uygulanmadı.
+
+[4] KARNE — k3 Yeniden adlandırılan alt komut
+  Ayrıntı kapsamı (%):  önce 100.0 (6/6)  →  sonra 100.0 (6/6)
+  Bayat oranı (%):      önce 33.3 (2/6)  →  sonra 0.0 (0/6)
+  Jev kararları:        Bayat 2, Güncel 4, Hiçbiri 1
+  Jev karar süresi:     ortalama 3671.3 ms · en kısa 3468 ms · en uzun 3733 ms
+  Jev isabeti:          100.0 (7/7) (senaryonun bilinen gerçeğine göre)
+  CLI toplam süresi:    4368 ms (komutlar + Jev + yeniden kontroller)
+  Rozet:                Taze README
+Düzeltilmiş README çalışma kopyası: sonuclar/README.k3.duzeltilmis.md (asıl dosyaya dokunulmadı)

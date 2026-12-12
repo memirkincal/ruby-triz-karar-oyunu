@@ -8,7 +8,7 @@
 - **TRIZ.** #25 Self-servis ile README komutlarını çalıştır. #23 Geri besleme ile uyuşmazlığı göster ve onaylı düzeltmeden sonra tekrar kontrol et.
 - **Jev kararı.** Kontrol ve sürüm notlarına göre bölümün durumu ne? `Güncel`, `Bayat`, `Sil`, `Hiçbiri`. [Seçenekler](data/secenekler.yml)
 
-**Canlı demo:** `ruby uygulama.rb k3` · **Anahtarsız kontrol:** `ruby uygulama.rb kontrol`
+**Canlı demo:** `ruby uygulama.rb k3` · **Anahtarsız kontrol:** `ruby uygulama.rb kontrol` · [Terminal çıktı örneği](#terminal-çıktı-örneği)
 
 <!-- OLCUM:BASLA -->
 | Ölçüm (5 koşu ort.) | Önce-A | Önce-B | Sonra |
@@ -58,6 +58,19 @@ ruby -Itest test/dokuman_test.rb
 - Windows'ta her komut yeni bir Ruby süreci başlattığı için çevrimdışı test süiti yaklaşık 50 saniye sürüyor.
 
 ---
+
+## Terminal çıktı örneği
+
+`k3` senaryosunda `yardim` komutu `help` olarak değiştiği için yardım yönergesi bayat kalıyor. Aşağıdaki örnek, kayıtlı Gemini Decision 1 kararlarını kullanıyor. Komut kontrolü ve düzeltme sonrası kontrol yerelde yeniden çalıştırıldı. [Tam terminal çıktısı](sonuclar/demo-k3.txt) · [Beş koşunun ham sonuçları](sonuclar/olcum.json)
+
+```text
+Yardım          → Bayat     3468 ms   [Bayat %97.0 · Sil %1.5 · Hiçbiri %1.4]
+Büyük listeler  → Hiçbiri   3731 ms   [Hiçbiri %96.0 · Güncel %2.6 · Bayat %0.7]
+yeniden kontrol: ✓ GEÇTİ
+Ayrıntı kapsamı (%):  önce 100.0 (6/6)  →  sonra 100.0 (6/6)
+Bayat oranı (%):      önce 33.3 (2/6)  →  sonra 0.0 (0/6)
+Rozet:                Taze README
+```
 
 ## Nasıl çalışır?
 
